@@ -6,6 +6,7 @@ public class Borne {
     private final Point point;
 
     /**
+     * Crée une borne interactive.
      * @param id identifiant unique
      * @param point point de la borne
      */
@@ -14,6 +15,15 @@ public class Borne {
         this.point = point;
     }
 
+    /**
+     * Renvoie l'identifiant.
+     * @return l'identifiant
+     */
     public String getId() { return id; }
+
+    /**
+     * Renvoie le point.
+     * @return le point
+     */
     public Point getPoint() { return point; }
 }

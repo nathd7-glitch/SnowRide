@@ -11,6 +11,7 @@ public class Modification {
     private final Gestionnaire auteur;
 
     /**
+     * Crée la trace d'un changement d'état.
      * @param dateHeure moment du changement
      * @param equipement équipement modifié
      * @param ancienEtat état avant
@@ -25,9 +26,33 @@ public class Modification {
         this.auteur = auteur;
     }
 
+    /**
+     * Renvoie la date et l'heure du changement.
+     * @return la date et l'heure du changement
+     */
     public LocalDateTime getDateHeure() { return dateHeure; }
+
+    /**
+     * Renvoie l'équipement modifié.
+     * @return l'équipement modifié
+     */
     public Equipement getEquipement() { return equipement; }
+
+    /**
+     * Renvoie l'état avant le changement.
+     * @return l'état avant le changement
+     */
     public Etat getAncienEtat() { return ancienEtat; }
+
+    /**
+     * Renvoie l'état après le changement.
+     * @return l'état après le changement
+     */
     public Etat getNouvelEtat() { return nouvelEtat; }
+
+    /**
+     * Renvoie le gestionnaire auteur du changement.
+     * @return le gestionnaire auteur du changement
+     */
     public Gestionnaire getAuteur() { return auteur; }
 }

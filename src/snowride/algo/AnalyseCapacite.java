@@ -21,13 +21,19 @@ public class AnalyseCapacite {
     private final GrapheDomaine graphe;
     private final Dijkstra dijkstra;
 
-    /** @param graphe graphe du domaine */
+    /**
+     * Crée le service d'analyse de capacité.
+     * @param graphe graphe du domaine
+     */
     public AnalyseCapacite(GrapheDomaine graphe) {
         this.graphe = graphe;
         this.dijkstra = new Dijkstra(graphe);
     }
 
-    /** @return les fronts de neige du domaine, d'où part l'affluence */
+    /**
+     * Renvoie les fronts de neige du domaine, d'où part l'affluence.
+     * @return les fronts de neige du domaine, d'où part l'affluence
+     */
     public List<Point> sources() {
         List<Point> l = new ArrayList<>();
         for (Point p : graphe.getDomaine().getPoints()) if (p.getType() == TypePoint.FRONT_DE_NEIGE) l.add(p);
@@ -83,6 +89,7 @@ public class AnalyseCapacite {
     }
 
     /**
+     * Renvoie charge de chaque remontée en personnes par heure (0 pour une remontée fermée).
      * @param sources fronts de neige
      * @param affluence trajets demandés par heure, répartis également entre les sources
      * @return charge de chaque remontée en personnes par heure (0 pour une remontée fermée)

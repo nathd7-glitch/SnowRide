@@ -36,6 +36,7 @@ public class Controleur {
     private PlacementPostes postes;
 
     /**
+     * Crée le contrôleur de l'application.
      * @param vue vue utilisée (console ou autre)
      * @param fichierGestionnaires fichier des comptes des gestionnaires
      * @param dossierSauvegardes dossier des fichiers d'état
@@ -46,7 +47,10 @@ public class Controleur {
         this.dossierSauvegardes = dossierSauvegardes;
     }
 
-    /** @return le domaine chargé (null avant le chargement) */
+    /**
+     * Renvoie le domaine chargé (null avant le chargement).
+     * @return le domaine chargé (null avant le chargement)
+     */
     public DomaineSkiable getDomaine() { return domaine; }
 
     /**

@@ -17,6 +17,7 @@ public class ProfilMulticritere {
     private double difficulteMaxDomaine = 1;
 
     /**
+     * Crée un profil multicritère.
      * @param nom nom du profil
      * @param pDuree poids de la durée
      * @param pDifficulte poids de la difficulté
@@ -32,18 +33,32 @@ public class ProfilMulticritere {
         poids.put(Critere.REMONTEES, pRemontees);
     }
 
-    /** @return profil « rapide » : durée seule */
+    /**
+     * Renvoie profil « rapide » : durée seule.
+     * @return profil « rapide » : durée seule
+     */
     public static ProfilMulticritere rapide() { return new ProfilMulticritere("rapide", 1, 0, 0); }
 
-    /** @return profil « prudent » : durée et difficulté (poids 3) */
+    /**
+     * Renvoie profil « prudent » : durée et difficulté (poids 3).
+     * @return profil « prudent » : durée et difficulté (poids 3)
+     */
     public static ProfilMulticritere prudent() { return new ProfilMulticritere("prudent", 1, 3, 0); }
 
-    /** @return profil « peu de remontées » : durée et nombre de remontées (poids 2) */
+    /**
+     * Renvoie profil « peu de remontées » : durée et nombre de remontées (poids 2).
+     * @return profil « peu de remontées » : durée et nombre de remontées (poids 2)
+     */
     public static ProfilMulticritere peuDeRemontees() { return new ProfilMulticritere("peu de remontées", 1, 0, 2); }
 
+    /**
+     * Renvoie le nom.
+     * @return le nom
+     */
     public String getNom() { return nom; }
 
     /**
+     * Renvoie poids du critère.
      * @param c critère
      * @return poids du critère
      */
@@ -65,6 +80,7 @@ public class ProfilMulticritere {
     }
 
     /**
+     * Renvoie difficulté du tronçon (0 pour une remontée).
      * @param t tronçon
      * @return difficulté du tronçon (0 pour une remontée)
      */
@@ -73,6 +89,7 @@ public class ProfilMulticritere {
     }
 
     /**
+     * Renvoie coût normalisé et pondéré du tronçon.
      * @param t tronçon
      * @return coût normalisé et pondéré du tronçon
      */

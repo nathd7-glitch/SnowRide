@@ -1,13 +1,14 @@
 package snowride.modele;
 
 /** Remontée mécanique : arc qui monte de la gare de départ à la gare d'arrivée. */
-public class Remontee extends Troncon {
+public final class Remontee extends Troncon {
     private final TypeRemontee type;
     private double vitesse;
     private double attente;
     private int debit;
 
     /**
+     * Crée une remontée mécanique.
      * @param id identifiant unique
      * @param nom nom de la remontée
      * @param origine gare de départ
@@ -29,14 +30,34 @@ public class Remontee extends Troncon {
         calculerDuree();
     }
 
+    /**
+     * Renvoie le type.
+     * @return le type
+     */
     public TypeRemontee getType() { return type; }
+
+    /**
+     * Renvoie la vitesse en mètres par seconde.
+     * @return la vitesse en mètres par seconde
+     */
     public double getVitesse() { return vitesse; }
+
+    /**
+     * Renvoie l'attente moyenne en minutes.
+     * @return l'attente moyenne en minutes
+     */
     public double getAttente() { return attente; }
 
-    /** @return débit en personnes par heure */
+    /**
+     * Renvoie débit en personnes par heure.
+     * @return débit en personnes par heure
+     */
     public int getDebit() { return debit; }
 
-    /** @param debit nouveau débit (stratégies d'amélioration de la capacité) */
+    /**
+     * Change le débit de la remontée.
+     * @param debit nouveau débit (stratégies d'amélioration de la capacité)
+     */
     public void setDebit(int debit) { this.debit = debit; }
 
     /**
@@ -51,7 +72,7 @@ public class Remontee extends Troncon {
     }
 
     /** Durée = longueur / vitesse + attente. */
-    public void calculerDuree() {
+    public final void calculerDuree() {
         duree = getLongueur() / vitesse / 60.0 + attente;
     }
 

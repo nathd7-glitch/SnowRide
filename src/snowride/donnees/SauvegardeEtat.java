@@ -16,6 +16,10 @@ import java.util.List;
  * on écrit un fichier séparé qui ne contient que les équipements dont l'état diffère du fichier du domaine.
  */
 public class SauvegardeEtat {
+    /** Crée le service de sauvegarde de l'état. */
+    public SauvegardeEtat() {
+    }
+
     private static final DateTimeFormatter FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
 
     /**

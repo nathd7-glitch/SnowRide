@@ -26,11 +26,18 @@ public class DomaineSkiable {
     private final List<Modification> historique = new ArrayList<>();
     private double affluence;
 
-    /** @param nom nom du domaine */
+    /**
+     * Crée un domaine skiable vide.
+     * @param nom nom du domaine
+     */
     public DomaineSkiable(String nom) {
         this.nom = nom;
     }
 
+    /**
+     * Renvoie le nom.
+     * @return le nom
+     */
     public String getNom() { return nom; }
 
     /**
@@ -53,87 +60,139 @@ public class DomaineSkiable {
         t.getDestination().ajouterEntrant(t);
     }
 
-    /** @param s secteur à ajouter */
+    /**
+     * Ajoute un secteur.
+     * @param s secteur à ajouter
+     */
     public void ajouterSecteur(Secteur s) { secteurs.put(s.getId(), s); }
 
-    /** @param s service à ajouter */
+    /**
+     * Ajoute un service.
+     * @param s service à ajouter
+     */
     public void ajouterService(Service s) {
         services.add(s);
         equipements.put(s.getId(), s);
     }
 
-    /** @param b borne à ajouter */
+    /**
+     * Ajoute une borne.
+     * @param b borne à ajouter
+     */
     public void ajouterBorne(Borne b) { bornes.add(b); }
 
     /**
+     * Fixe la vitesse moyenne de descente d'un niveau.
      * @param n niveau
      * @param kmh vitesse moyenne de descente en km/h
      */
     public void setVitesse(Niveau n, double kmh) { vitesses.put(n, kmh); }
 
-    /** @return vitesses moyennes de descente par niveau */
+    /**
+     * Renvoie vitesses moyennes de descente par niveau.
+     * @return vitesses moyennes de descente par niveau
+     */
     public Map<Niveau, Double> getVitesses() { return Collections.unmodifiableMap(vitesses); }
 
-    /** @return affluence de pointe en trajets par heure (0 si non renseignée) */
+    /**
+     * Renvoie affluence de pointe en trajets par heure (0 si non renseignée).
+     * @return affluence de pointe en trajets par heure (0 si non renseignée)
+     */
     public double getAffluence() { return affluence; }
 
-    /** @param affluence affluence de pointe en trajets par heure */
+    /**
+     * Fixe l'affluence de pointe.
+     * @param affluence affluence de pointe en trajets par heure
+     */
     public void setAffluence(double affluence) { this.affluence = affluence; }
 
     /**
+     * Renvoie le point, ou null s'il n'existe pas.
      * @param id identifiant du point
      * @return le point, ou null s'il n'existe pas
      */
     public Point getPoint(String id) { return points.get(id); }
 
     /**
+     * Renvoie l'équipement, ou null s'il n'existe pas.
      * @param id identifiant d'un tronçon ou d'un service
      * @return l'équipement, ou null s'il n'existe pas
      */
     public Equipement getEquipement(String id) { return equipements.get(id); }
 
     /**
+     * Renvoie le secteur ou null.
      * @param id identifiant du secteur
      * @return le secteur ou null
      */
     public Secteur getSecteur(String id) { return secteurs.get(id); }
 
-    /** @return les points dans l'ordre de leurs indices */
+    /**
+     * Renvoie les points dans l'ordre de leurs indices.
+     * @return les points dans l'ordre de leurs indices
+     */
     public Collection<Point> getPoints() { return Collections.unmodifiableCollection(points.values()); }
 
-    /** @return tous les tronçons (pistes et remontées) dans l'ordre du fichier */
+    /**
+     * Renvoie tous les tronçons (pistes et remontées) dans l'ordre du fichier.
+     * @return tous les tronçons (pistes et remontées) dans l'ordre du fichier
+     */
     public List<Troncon> getTroncons() { return Collections.unmodifiableList(troncons); }
 
-    /** @return tous les équipements dans l'ordre du fichier */
+    /**
+     * Renvoie tous les équipements dans l'ordre du fichier.
+     * @return tous les équipements dans l'ordre du fichier
+     */
     public Collection<Equipement> getEquipements() { return Collections.unmodifiableCollection(equipements.values()); }
 
-    /** @return les secteurs */
+    /**
+     * Renvoie les secteurs.
+     * @return les secteurs
+     */
     public Collection<Secteur> getSecteurs() { return Collections.unmodifiableCollection(secteurs.values()); }
 
-    /** @return les services */
+    /**
+     * Renvoie les services.
+     * @return les services
+     */
     public List<Service> getServices() { return Collections.unmodifiableList(services); }
 
-    /** @return les bornes */
+    /**
+     * Renvoie les bornes.
+     * @return les bornes
+     */
     public List<Borne> getBornes() { return Collections.unmodifiableList(bornes); }
 
-    /** @return nombre de points n */
+    /**
+     * Renvoie nombre de points n.
+     * @return nombre de points n
+     */
     public int getNbPoints() { return points.size(); }
 
-    /** @return les remontées dans l'ordre du fichier */
+    /**
+     * Renvoie les remontées dans l'ordre du fichier.
+     * @return les remontées dans l'ordre du fichier
+     */
     public List<Remontee> getRemontees() {
         List<Remontee> l = new ArrayList<>();
         for (Troncon t : troncons) if (t instanceof Remontee r) l.add(r);
         return l;
     }
 
-    /** @return les tronçons de piste dans l'ordre du fichier */
+    /**
+     * Renvoie les tronçons de piste dans l'ordre du fichier.
+     * @return les tronçons de piste dans l'ordre du fichier
+     */
     public List<Piste> getPistes() {
         List<Piste> l = new ArrayList<>();
         for (Troncon t : troncons) if (t instanceof Piste p) l.add(p);
         return l;
     }
 
-    /** @return les postes de secours ouverts, dans l'ordre du fichier */
+    /**
+     * Renvoie les postes de secours ouverts, dans l'ordre du fichier.
+     * @return les postes de secours ouverts, dans l'ordre du fichier
+     */
     public List<Point> getPostesSecoursOuverts() {
         List<Point> l = new ArrayList<>();
         for (Service s : services)
@@ -141,7 +200,10 @@ public class DomaineSkiable {
         return l;
     }
 
-    /** @return historique des changements d'état, du plus ancien au plus récent */
+    /**
+     * Renvoie historique des changements d'état, du plus ancien au plus récent.
+     * @return historique des changements d'état, du plus ancien au plus récent
+     */
     public List<Modification> getHistorique() { return Collections.unmodifiableList(historique); }
 
     /**

@@ -9,6 +9,7 @@ public abstract class Troncon extends Equipement {
     protected double duree;
 
     /**
+     * Crée un tronçon.
      * @param id identifiant unique
      * @param nom nom affiché
      * @param origine point de départ
@@ -23,22 +24,44 @@ public abstract class Troncon extends Equipement {
         this.longueur = longueur;
     }
 
+    /**
+     * Renvoie le point de départ du tronçon.
+     * @return le point de départ du tronçon
+     */
     public Point getOrigine() { return origine; }
+
+    /**
+     * Renvoie le point d'arrivée du tronçon.
+     * @return le point d'arrivée du tronçon
+     */
     public Point getDestination() { return destination; }
 
-    /** @return longueur en mètres */
+    /**
+     * Renvoie longueur en mètres.
+     * @return longueur en mètres
+     */
     public double getLongueur() { return longueur; }
 
-    /** @return durée de parcours en minutes */
+    /**
+     * Renvoie durée de parcours en minutes.
+     * @return durée de parcours en minutes
+     */
     public double getDuree() { return duree; }
 
-    /** @return dénivelé en mètres (valeur absolue) */
+    /**
+     * Renvoie dénivelé en mètres (valeur absolue).
+     * @return dénivelé en mètres (valeur absolue)
+     */
     public int getDenivele() { return Math.abs(origine.getAltitude() - destination.getAltitude()); }
 
-    /** @return vrai pour une piste (on descend), faux pour une remontée */
+    /**
+     * Renvoie vrai pour une piste (on descend), faux pour une remontée.
+     * @return vrai pour une piste (on descend), faux pour une remontée
+     */
     public abstract boolean estDescente();
 
     /**
+     * Renvoie l'autre extrémité.
      * @param p une extrémité du tronçon
      * @return l'autre extrémité
      */

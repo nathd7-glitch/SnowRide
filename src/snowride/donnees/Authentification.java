@@ -11,9 +11,14 @@ import java.util.Map;
 
 /** Comptes des gestionnaires, lus dans un fichier « identifiant;empreinte SHA-256;nom ». */
 public class Authentification {
+    /** Crée un gestionnaire de comptes vide ; les comptes sont lus par {@link #charger(String)}. */
+    public Authentification() {
+    }
+
     private final Map<String, Gestionnaire> comptes = new HashMap<>();
 
     /**
+     * Lit les comptes des gestionnaires.
      * @param chemin fichier des comptes
      * @throws DonneesInvalidesException si le fichier est introuvable ou mal formé
      */
@@ -35,10 +40,11 @@ public class Authentification {
     }
 
     /**
+     * Renvoie le gestionnaire connecté, ou null si l'identifiant ou le mot de passe est faux.
      * @param id identifiant saisi
      * @param mdp mot de passe saisi
      * @return le gestionnaire connecté, ou null si l'identifiant ou le mot de passe est faux
-     *         (le même résultat dans les deux cas, pour ne pas révéler les identifiants existants)
+     * (le même résultat dans les deux cas, pour ne pas révéler les identifiants existants)
      */
     public Gestionnaire connecter(String id, String mdp) {
         Gestionnaire g = comptes.get(id);

@@ -15,6 +15,10 @@ import java.util.*;
  * points, pistes, remontées, services, bornes, pour que les références vers les points soient vérifiables.
  */
 public class ChargeurDomaine {
+    /** Crée un lecteur de fichiers de domaine. */
+    public ChargeurDomaine() {
+    }
+
     /** Nombre de champs attendu dans chaque section. */
     private static final Map<String, Integer> CHAMPS = new LinkedHashMap<>();
     static {
@@ -100,7 +104,10 @@ public class ChargeurDomaine {
         return d;
     }
 
-    /** @return avertissements non bloquants du dernier chargement */
+    /**
+     * Renvoie avertissements non bloquants du dernier chargement.
+     * @return avertissements non bloquants du dernier chargement
+     */
     public List<String> getAvertissements() { return Collections.unmodifiableList(avertissements); }
 
     private void lireParametres(DomaineSkiable d, List<Ligne> lignes) throws DonneesInvalidesException {

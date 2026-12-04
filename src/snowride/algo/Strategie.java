@@ -25,6 +25,7 @@ public class Strategie {
     }
 
     /**
+     * Renvoie stratégie « augmenter le débit » (par exemple ajouter des sièges).
      * @param id remontée concernée
      * @param debit nouveau débit
      * @return stratégie « augmenter le débit » (par exemple ajouter des sièges)
@@ -34,6 +35,7 @@ public class Strategie {
     }
 
     /**
+     * Renvoie stratégie « remplacer la remontée » (par exemple par un télésiège débrayable).
      * @param id remontée concernée
      * @param debit débit du nouvel appareil
      * @param vitesse vitesse du nouvel appareil en m/s
@@ -45,6 +47,7 @@ public class Strategie {
     }
 
     /**
+     * Renvoie stratégie « construire une deuxième remontée identique en parallèle ».
      * @param id remontée concernée
      * @return stratégie « construire une deuxième remontée identique en parallèle »
      */
@@ -52,9 +55,14 @@ public class Strategie {
         return new Strategie("doubler " + id, Genre.DOUBLEMENT, id, 0, 0, 0);
     }
 
+    /**
+     * Renvoie le nom.
+     * @return le nom
+     */
     public String getNom() { return nom; }
 
     /**
+     * Renvoie copie du domaine sur laquelle la stratégie est appliquée.
      * @param original domaine chargé
      * @return copie du domaine sur laquelle la stratégie est appliquée
      * @throws IllegalArgumentException si la remontée n'existe pas

@@ -26,15 +26,21 @@ public class ResultatDijkstra {
         java.util.Arrays.fill(dist, Double.POSITIVE_INFINITY);
     }
 
+    /**
+     * Renvoie le point source.
+     * @return le point source
+     */
     public Point getSource() { return source; }
 
     /**
+     * Renvoie distance depuis la source (DIRECT) ou vers la source (INVERSE) ; infini si inatteignable.
      * @param p point
      * @return distance depuis la source (DIRECT) ou vers la source (INVERSE) ; infini si inatteignable
      */
     public double distance(Point p) { return dist[p.getIndice()]; }
 
     /**
+     * Renvoie vrai si le point est atteignable.
      * @param p point
      * @return vrai si le point est atteignable
      */

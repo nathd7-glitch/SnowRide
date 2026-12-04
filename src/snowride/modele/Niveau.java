@@ -5,7 +5,14 @@ package snowride.modele;
  * il sert à comparer un niveau avec le niveau maximal choisi par l'usager.
  */
 public enum Niveau {
-    VERTE(0), BLEUE(1), ROUGE(3), NOIRE(6);
+    /** Piste verte, la plus facile. */
+    VERTE(0),
+    /** Piste bleue. */
+    BLEUE(1),
+    /** Piste rouge. */
+    ROUGE(3),
+    /** Piste noire, la plus difficile. */
+    NOIRE(6);
 
     private final int penalite;
 
@@ -22,6 +29,7 @@ public enum Niveau {
     }
 
     /**
+     * Renvoie vrai si ce niveau est plus facile ou égal à {@code autre}.
      * @param autre niveau de comparaison
      * @return vrai si ce niveau est plus facile ou égal à {@code autre}
      */

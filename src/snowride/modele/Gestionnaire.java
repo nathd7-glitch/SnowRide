@@ -11,6 +11,7 @@ public class Gestionnaire {
     private final String nom;
 
     /**
+     * Crée un compte de gestionnaire.
      * @param identifiant identifiant de connexion
      * @param empreinteMdp empreinte SHA-256 du mot de passe, en hexadécimal
      * @param nom nom affiché
@@ -21,10 +22,20 @@ public class Gestionnaire {
         this.nom = nom;
     }
 
+    /**
+     * Renvoie l'identifiant de connexion.
+     * @return l'identifiant de connexion
+     */
     public String getIdentifiant() { return identifiant; }
+
+    /**
+     * Renvoie le nom.
+     * @return le nom
+     */
     public String getNom() { return nom; }
 
     /**
+     * Renvoie vrai si l'empreinte du mot de passe saisi est celle du compte.
      * @param mdp mot de passe saisi
      * @return vrai si l'empreinte du mot de passe saisi est celle du compte
      */
@@ -33,6 +44,7 @@ public class Gestionnaire {
     }
 
     /**
+     * Renvoie empreinte SHA-256 en hexadécimal minuscule.
      * @param texte texte à hacher
      * @return empreinte SHA-256 en hexadécimal minuscule
      */

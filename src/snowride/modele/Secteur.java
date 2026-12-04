@@ -6,6 +6,7 @@ public class Secteur {
     private final String nom;
 
     /**
+     * Crée un secteur.
      * @param id identifiant unique du secteur
      * @param nom nom affiché
      */
@@ -14,7 +15,16 @@ public class Secteur {
         this.nom = nom;
     }
 
+    /**
+     * Renvoie l'identifiant.
+     * @return l'identifiant
+     */
     public String getId() { return id; }
+
+    /**
+     * Renvoie le nom.
+     * @return le nom
+     */
     public String getNom() { return nom; }
 
     @Override

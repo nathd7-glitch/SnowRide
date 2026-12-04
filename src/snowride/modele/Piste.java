@@ -3,11 +3,12 @@ package snowride.modele;
 import java.util.Map;
 
 /** Tronçon de piste entre deux points, parcouru en descente. */
-public class Piste extends Troncon {
+public final class Piste extends Troncon {
     private final Niveau niveau;
     private final boolean damee;
 
     /**
+     * Crée un tronçon de piste.
      * @param id identifiant unique
      * @param nom nom de la piste
      * @param origine point haut
@@ -23,7 +24,16 @@ public class Piste extends Troncon {
         this.damee = damee;
     }
 
+    /**
+     * Renvoie le niveau de difficulté.
+     * @return le niveau de difficulté
+     */
     public Niveau getNiveau() { return niveau; }
+
+    /**
+     * Renvoie vrai si la piste est damée.
+     * @return vrai si la piste est damée
+     */
     public boolean estDamee() { return damee; }
 
     /**
@@ -34,7 +44,10 @@ public class Piste extends Troncon {
         duree = getLongueur() / (vitesses.get(niveau) * 1000.0 / 60.0);
     }
 
-    /** @return difficulté utilisée par la recherche multicritère : durée × pénalité du niveau */
+    /**
+     * Renvoie difficulté utilisée par la recherche multicritère : durée × pénalité du niveau.
+     * @return difficulté utilisée par la recherche multicritère : durée × pénalité du niveau
+     */
     public double getDifficulte() { return duree * niveau.getPenalite(); }
 
     @Override

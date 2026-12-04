@@ -9,7 +9,10 @@ import java.util.List;
  * on peut remplacer la console par une interface graphique sans modifier le contrôleur ni le modèle.
  */
 public interface Vue {
-    /** @param titre titre d'un écran */
+    /**
+     * Affiche le titre d'un écran.
+     * @param titre titre d'un écran
+     */
     void afficherTitre(String titre);
 
     /**
@@ -38,21 +41,29 @@ public interface Vue {
     double lireReelPositif(String question, double defaut);
 
     /**
+     * Renvoie le texte saisi, sans espaces autour (chaîne vide possible).
      * @param question question posée
      * @return le texte saisi, sans espaces autour (chaîne vide possible)
      */
     String lireTexte(String question);
 
     /**
+     * Renvoie vrai pour « o », faux pour « n ».
      * @param question question fermée
      * @return vrai pour « o », faux pour « n »
      */
     boolean lireOuiNon(String question);
 
-    /** @param message message d'information */
+    /**
+     * Affiche un message d'information.
+     * @param message message d'information
+     */
     void afficherMessage(String message);
 
-    /** @param message message d'erreur */
+    /**
+     * Affiche un message d'erreur.
+     * @param message message d'erreur
+     */
     void afficherErreur(String message);
 
     /**
@@ -62,18 +73,33 @@ public interface Vue {
      */
     void afficherTableau(String[] entetes, List<String[]> lignes);
 
-    /** @param i itinéraire à afficher étape par étape */
+    /**
+     * Affiche un itinéraire étape par étape.
+     * @param i itinéraire à afficher étape par étape
+     */
     void afficherItineraire(Itineraire i);
 
-    /** @param p parcours de glisse à afficher */
+    /**
+     * Affiche un parcours de glisse.
+     * @param p parcours de glisse à afficher
+     */
     void afficherParcours(ParcoursGlisse p);
 
-    /** @param r rapport d'accessibilité */
+    /**
+     * Affiche un rapport d'accessibilité.
+     * @param r rapport d'accessibilité
+     */
     void afficherRapport(RapportAccessibilite r);
 
-    /** @param p plan des postes de secours */
+    /**
+     * Affiche un plan de postes de secours.
+     * @param p plan des postes de secours
+     */
     void afficherPlan(PlanPostesSecours p);
 
-    /** @param r rapport de saturation des remontées */
+    /**
+     * Affiche un rapport de saturation des remontées.
+     * @param r rapport de saturation des remontées
+     */
     void afficherSaturation(RapportSaturation r);
 }

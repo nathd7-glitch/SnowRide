@@ -14,19 +14,30 @@ public class GrapheDomaine {
     private final DomaineSkiable domaine;
     private final Point[] parIndice;
 
-    /** @param domaine domaine chargé */
+    /**
+     * Crée la vue graphe d'un domaine.
+     * @param domaine domaine chargé
+     */
     public GrapheDomaine(DomaineSkiable domaine) {
         this.domaine = domaine;
         parIndice = new Point[domaine.getNbPoints()];
         for (Point p : domaine.getPoints()) parIndice[p.getIndice()] = p;
     }
 
+    /**
+     * Renvoie le domaine.
+     * @return le domaine
+     */
     public DomaineSkiable getDomaine() { return domaine; }
 
-    /** @return nombre de sommets n */
+    /**
+     * Renvoie nombre de sommets n.
+     * @return nombre de sommets n
+     */
     public int getN() { return parIndice.length; }
 
     /**
+     * Renvoie le point de cet indice.
      * @param i indice entre 0 et n-1
      * @return le point de cet indice
      */
@@ -47,6 +58,7 @@ public class GrapheDomaine {
     }
 
     /**
+     * Renvoie l'extrémité atteinte en empruntant l'arc.
      * @param t arc
      * @param depuis extrémité d'où l'on part
      * @param s sens de parcours
@@ -60,9 +72,15 @@ public class GrapheDomaine {
         };
     }
 
-    /** @return filtre des tronçons ouverts */
+    /**
+     * Renvoie filtre des tronçons ouverts.
+     * @return filtre des tronçons ouverts
+     */
     public static Predicate<Troncon> ouverts() { return Troncon::estOuvert; }
 
-    /** @return filtre qui accepte tous les tronçons, même fermés */
+    /**
+     * Renvoie filtre qui accepte tous les tronçons, même fermés.
+     * @return filtre qui accepte tous les tronçons, même fermés
+     */
     public static Predicate<Troncon> tous() { return t -> true; }
 }

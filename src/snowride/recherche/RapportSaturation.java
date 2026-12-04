@@ -17,6 +17,7 @@ public class RapportSaturation {
     private final List<ResultatFlot> flots;
 
     /**
+     * Crée un rapport de saturation des remontées.
      * @param titre nom de la situation étudiée (situation actuelle ou stratégie)
      * @param affluence affluence utilisée, en trajets par heure
      * @param charges charge estimée de chaque remontée, en personnes par heure
@@ -32,13 +33,26 @@ public class RapportSaturation {
         this.flots = List.copyOf(flots);
     }
 
+    /**
+     * Renvoie le nom de la situation étudiée.
+     * @return le nom de la situation étudiée
+     */
     public String getTitre() { return titre; }
+
+    /**
+     * Renvoie l'affluence utilisée, en trajets par heure.
+     * @return l'affluence utilisée, en trajets par heure
+     */
     public double getAffluence() { return affluence; }
 
-    /** @return taux d'utilisation (charge / débit) de chaque remontée, du plus fort au plus faible */
+    /**
+     * Renvoie taux d'utilisation (charge / débit) de chaque remontée, du plus fort au plus faible.
+     * @return taux d'utilisation (charge / débit) de chaque remontée, du plus fort au plus faible
+     */
     public Map<Remontee, Double> getTaux() { return Collections.unmodifiableMap(taux); }
 
     /**
+     * Renvoie son taux d'utilisation, ou 0 si elle n'est pas dans le rapport.
      * @param id identifiant d'une remontée
      * @return son taux d'utilisation, ou 0 si elle n'est pas dans le rapport
      */
@@ -48,6 +62,7 @@ public class RapportSaturation {
     }
 
     /**
+     * Renvoie sa charge en personnes par heure.
      * @param id identifiant d'une remontée
      * @return sa charge en personnes par heure
      */
@@ -56,12 +71,19 @@ public class RapportSaturation {
         return 0;
     }
 
-    /** @return remontées saturées (taux d'utilisation supérieur ou égal à 100 %) */
+    /**
+     * Renvoie remontées saturées (taux d'utilisation supérieur ou égal à 100 %).
+     * @return remontées saturées (taux d'utilisation supérieur ou égal à 100 %)
+     */
     public List<Remontee> getGoulots() {
         List<Remontee> g = new ArrayList<>();
         for (Map.Entry<Remontee, Double> e : taux.entrySet()) if (e.getValue() >= 1.0 - 1e-9) g.add(e.getKey());
         return g;
     }
 
+    /**
+     * Renvoie les flots maximaux calculés.
+     * @return les flots maximaux calculés
+     */
     public List<ResultatFlot> getFlots() { return flots; }
 }

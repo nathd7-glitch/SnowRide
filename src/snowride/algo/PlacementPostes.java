@@ -18,7 +18,10 @@ public class PlacementPostes {
     private final Dijkstra dijkstra;
     private double[][] distances;
 
-    /** @param dijkstra algorithme de plus court chemin */
+    /**
+     * Crée le service de placement des postes de secours.
+     * @param dijkstra algorithme de plus court chemin
+     */
     public PlacementPostes(Dijkstra dijkstra) {
         this.dijkstra = dijkstra;
     }
@@ -35,6 +38,7 @@ public class PlacementPostes {
     }
 
     /**
+     * Renvoie temps en minutes entre a et b.
      * @param a premier point
      * @param b second point
      * @return temps en minutes entre a et b

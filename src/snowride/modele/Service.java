@@ -6,6 +6,7 @@ public class Service extends Equipement {
     private final Point point;
 
     /**
+     * Crée un service.
      * @param id identifiant unique
      * @param nom nom du service
      * @param type type de service
@@ -18,6 +19,15 @@ public class Service extends Equipement {
         this.point = point;
     }
 
+    /**
+     * Renvoie le type.
+     * @return le type
+     */
     public TypeService getType() { return type; }
+
+    /**
+     * Renvoie le point.
+     * @return le point
+     */
     public Point getPoint() { return point; }
 }

@@ -3,6 +3,7 @@ package snowride.modele;
 /** Poste de secours : service particulier utilisé par l'extension « postes de secours ». */
 public class PosteSecours extends Service {
     /**
+     * Crée un poste de secours.
      * @param id identifiant unique
      * @param nom nom du poste
      * @param point point du poste

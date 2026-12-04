@@ -19,6 +19,7 @@ public class Point {
     private final List<Troncon> entrants = new ArrayList<>();
 
     /**
+     * Crée un point du domaine (sommet du graphe).
      * @param id identifiant unique
      * @param nom nom affiché
      * @param altitude altitude en mètres
@@ -33,21 +34,54 @@ public class Point {
         this.secteur = secteur;
     }
 
+    /**
+     * Renvoie l'identifiant.
+     * @return l'identifiant
+     */
     public String getId() { return id; }
+
+    /**
+     * Renvoie le nom.
+     * @return le nom
+     */
     public String getNom() { return nom; }
+
+    /**
+     * Renvoie l'altitude en mètres.
+     * @return l'altitude en mètres
+     */
     public int getAltitude() { return altitude; }
+
+    /**
+     * Renvoie le type.
+     * @return le type
+     */
     public TypePoint getType() { return type; }
+
+    /**
+     * Renvoie le secteur.
+     * @return le secteur
+     */
     public Secteur getSecteur() { return secteur; }
 
-    /** @return indice du point entre 0 et n-1, utilisé par les tableaux des algorithmes */
+    /**
+     * Renvoie indice du point entre 0 et n-1, utilisé par les tableaux des algorithmes.
+     * @return indice du point entre 0 et n-1, utilisé par les tableaux des algorithmes
+     */
     public int getIndice() { return indice; }
 
     void setIndice(int indice) { this.indice = indice; }
 
-    /** @return arcs sortants, dans l'ordre du fichier (lecture seule) */
+    /**
+     * Renvoie arcs sortants, dans l'ordre du fichier (lecture seule).
+     * @return arcs sortants, dans l'ordre du fichier (lecture seule)
+     */
     public List<Troncon> getSortants() { return Collections.unmodifiableList(sortants); }
 
-    /** @return arcs entrants, dans l'ordre du fichier (lecture seule) */
+    /**
+     * Renvoie arcs entrants, dans l'ordre du fichier (lecture seule).
+     * @return arcs entrants, dans l'ordre du fichier (lecture seule)
+     */
     public List<Troncon> getEntrants() { return Collections.unmodifiableList(entrants); }
 
     void ajouterSortant(Troncon t) { sortants.add(t); }

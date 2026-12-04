@@ -15,12 +15,16 @@ import java.util.List;
 public class AnalyseAccessibilite {
     private final GrapheDomaine graphe;
 
-    /** @param graphe graphe du domaine */
+    /**
+     * Crée le service d'analyse d'accessibilité.
+     * @param graphe graphe du domaine
+     */
     public AnalyseAccessibilite(GrapheDomaine graphe) {
         this.graphe = graphe;
     }
 
     /**
+     * Renvoie points inaccessibles et points pièges.
      * @param ref point de référence
      * @return points inaccessibles et points pièges
      */
@@ -35,6 +39,7 @@ public class AnalyseAccessibilite {
     }
 
     /**
+     * Renvoie points devenus inaccessibles à cause de la fermeture.
      * @param avant rapport avant une fermeture
      * @param apres rapport après la fermeture
      * @return points devenus inaccessibles à cause de la fermeture
@@ -46,6 +51,7 @@ public class AnalyseAccessibilite {
     }
 
     /**
+     * Renvoie tableau des points atteints, indexé par l'indice des points.
      * @param s point de départ
      * @param sens DIRECT ou INVERSE
      * @return tableau des points atteints, indexé par l'indice des points

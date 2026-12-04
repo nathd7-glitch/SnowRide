@@ -14,17 +14,25 @@ import java.util.function.ToDoubleFunction;
 public class Dijkstra {
     private final GrapheDomaine graphe;
 
-    /** @param graphe graphe du domaine */
+    /**
+     * Crée l'algorithme de Dijkstra pour un graphe.
+     * @param graphe graphe du domaine
+     */
     public Dijkstra(GrapheDomaine graphe) {
         this.graphe = graphe;
     }
 
+    /**
+     * Renvoie le graphe du domaine.
+     * @return le graphe du domaine
+     */
     public GrapheDomaine getGraphe() { return graphe; }
 
     /** Entrée de la file : distance provisoire d'un sommet. */
     private record Entree(double d, int i) { }
 
     /**
+     * Renvoie les tableaux de distances et d'arcs parents.
      * @param src source
      * @param cible arrêt anticipé quand la cible est marquée (null pour calculer toutes les distances)
      * @param f filtre des tronçons utilisables
