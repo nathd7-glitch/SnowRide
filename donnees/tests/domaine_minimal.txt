@@ -1,0 +1,20 @@
+# Domaine limite (test L01) : un seul point et aucun tronçon.
+
+[DOMAINE]
+nom;Domaine minimal
+
+[PARAMETRES]
+vitesse;VERTE;12
+vitesse;BLEUE;15
+vitesse;ROUGE;18
+vitesse;NOIRE;20
+
+[SECTEURS]
+S1;Secteur unique
+
+[POINTS]
+FN;Front de neige;1500;FRONT_DE_NEIGE;S1
+
+[PISTES]
+
+[REMONTEES]

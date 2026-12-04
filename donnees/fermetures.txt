@@ -1,0 +1,46 @@
+# Domaine fictif construit pour tester l'accessibilité après fermeture (P4).
+# Fermer R1 : tout le domaine devient inaccessible depuis FN.
+# Fermer R2 : H2 et Z deviennent inaccessibles.
+# Fermer R4 : Z reste accessible (par la noire T6) mais on ne peut plus en sortir : point piège.
+# Deux pistes H1 -> FN (multigraphe). V n'est accessible que par la rouge T3.
+
+[DOMAINE]
+nom;Domaine test fermetures
+
+[PARAMETRES]
+vitesse;VERTE;12
+vitesse;BLEUE;15
+vitesse;ROUGE;18
+vitesse;NOIRE;20
+
+[SECTEURS]
+BAS;Bas du domaine
+HAUT;Haut du domaine
+
+[POINTS]
+FN;Front de neige;1500;FRONT_DE_NEIGE;BAS
+V;Vallon;1600;BAS_DE_PISTE;BAS
+H1;Sommet 1;1900;GARE_ARRIVEE;HAUT
+H2;Sommet 2;2150;GARE_ARRIVEE;HAUT
+Z;Combe isolée;1750;BAS_DE_PISTE;HAUT
+
+[PISTES]
+T1;Bleue retour;H1;FN;BLEUE;2700;OUVERT;OUI
+T2;Noire directe;H1;FN;NOIRE;1300;OUVERT;OUI
+T3;Rouge du vallon;H1;V;ROUGE;1400;OUVERT;OUI
+T4;Verte du vallon;V;FN;VERTE;1000;OUVERT;OUI
+T5;Rouge des crêtes;H2;H1;ROUGE;1100;OUVERT;OUI
+T6;Noire de la combe;H2;Z;NOIRE;1300;OUVERT;NON
+
+[REMONTEES]
+# id;nom;depart;arrivee;type;longueur (m);vitesse (m/s);attente (min);etat;debit (pers/h)
+R1;Télésiège principal;FN;H1;TELESIEGE;1300;2.3;3;OUVERT;2000
+R2;Télésiège sommital;H1;H2;TELESIEGE;850;2.3;2;OUVERT;1500
+R3;Téléski du vallon;V;H1;TELESKI;1000;3.0;1;OUVERT;900
+R4;Téléski de la combe;Z;H2;TELESKI;1300;3.0;1;OUVERT;700
+
+[SERVICES]
+S01;Poste de secours;POSTE_SECOURS;FN;OUVERT
+
+[BORNES]
+B01;FN

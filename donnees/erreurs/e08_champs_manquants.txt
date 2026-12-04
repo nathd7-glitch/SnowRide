@@ -1,0 +1,39 @@
+# Fichier volontairement faux : e08_champs_manquants.txt
+# Domaine fictif minimal (exemple de la figure 3 du livrable 2).
+# Durées attendues : télésiège 8 min, téléski 5 min, verte 9, bleue 6, rouge 4, noire 3.
+# Sert aux tests unitaires : multigraphe (deux pistes A -> B), circuits, calcul des durées.
+
+[DOMAINE]
+nom;Mini exemple
+
+[PARAMETRES]
+vitesse;VERTE;12
+vitesse;BLEUE;15
+vitesse;ROUGE;18
+vitesse;NOIRE;20
+
+[SECTEURS]
+S1;Secteur unique
+
+[POINTS]
+FN;Front de neige;1500;FRONT_DE_NEIGE;S1
+A;Arrivée du télésiège;1800;GARE_ARRIVEE;S1
+B;Croisement;1600;CROISEMENT;S1
+C;Arrivée du téléski;1650;GARE_ARRIVEE;S1
+
+[PISTES]
+T1;Bleue A-B;A;B;BLEUE;1500
+T2;Rouge A-B;A;B;ROUGE;1200;OUVERT;OUI
+T3;Verte B-FN;B;FN;VERTE;1800;OUVERT;OUI
+T4;Noire C-B;C;B;NOIRE;1000;OUVERT;NON
+
+[REMONTEES]
+# id;nom;depart;arrivee;type;longueur (m);vitesse (m/s);attente (min);etat;debit (pers/h)
+R1;Télésiège FN-A;FN;A;TELESIEGE;720;2.0;2;OUVERT;2000
+R2;Téléski FN-C;FN;C;TELESKI;600;2.5;1;OUVERT;900
+
+[SERVICES]
+S01;Poste de secours;POSTE_SECOURS;FN;OUVERT
+
+[BORNES]
+B01;FN

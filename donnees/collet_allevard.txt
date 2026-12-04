@@ -1,0 +1,100 @@
+# Domaine skiable réel : Le Collet d'Allevard (Isère)
+# Pistes et remontées : liste officielle lecollet.com (infos pistes, consultée le 25/11/2026).
+# Liaisons et altitudes des points estimées à partir du plan des pistes (hypothèse H15).
+# Débits des remontées estimés selon le type et le nombre de places (nouveau besoin : capacité).
+# Longueurs : réelles pour Claran (1700 m) et Grand Collet (705 m, 2 m/s) ; sinon dénivelé / pente moyenne du niveau.
+
+[DOMAINE]
+nom;Le Collet d'Allevard
+
+[PARAMETRES]
+# vitesse moyenne de descente par niveau (km/h), hypothèse H2 ; affluence de pointe (trajets demandés par heure depuis les fronts de neige) pour l'étude de capacité
+vitesse;VERTE;12
+vitesse;BLEUE;15
+vitesse;ROUGE;18
+vitesse;NOIRE;20
+affluence;trajets_par_heure;3000
+
+[SECTEURS]
+# id;nom
+MAL;Malatrait
+SUP;Super Collet
+PRE;Pré-Rond
+FON;Fontaineterre
+
+[POINTS]
+# id;nom;altitude (m);type;secteur
+P01;Front de neige Malatrait;1450;FRONT_DE_NEIGE;MAL
+P02;Arrivée téléski Malatrait;1520;GARE_ARRIVEE;MAL
+P03;Sommet des Tufs;1760;GARE_ARRIVEE;MAL
+P04;Front de neige Super Collet;1640;FRONT_DE_NEIGE;SUP
+P05;Sommet de Claran;2050;GARE_ARRIVEE;SUP
+P06;Sommet du Grand Collet;1908;GARE_ARRIVEE;SUP
+P07;Arrivée des Lacs;1720;GARE_ARRIVEE;SUP
+P08;Croisement de l'Embrune;1800;CROISEMENT;SUP
+P09;Bas de Pré-Rond;1550;GARE_DEPART;PRE
+P10;Sommet de Pré-Rond;1800;GARE_ARRIVEE;PRE
+P11;Arrivée Marmotte;1700;GARE_ARRIVEE;PRE
+P12;Arrivée Marmottons;1580;GARE_ARRIVEE;PRE
+P13;Bas de Fontaineterre;1500;GARE_DEPART;FON
+P14;Sommet du Grand Paul;1800;GARE_ARRIVEE;FON
+
+[PISTES]
+# id;nom;depart;arrivee;niveau;longueur (m);etat;damee
+T01;Minmin;P02;P01;VERTE;700;OUVERT;OUI
+T02;Tchontch;P03;P01;BLEUE;2070;OUVERT;OUI
+T03;Gentiane;P03;P04;VERTE;1200;OUVERT;OUI
+T04;Chemin des dames;P04;P01;BLEUE;1270;OUVERT;OUI
+T05;Agneau;P07;P04;VERTE;800;OUVERT;OUI
+T06;Chevrette;P07;P04;VERTE;800;OUVERT;OUI
+T07;Dahu;P05;P04;BLEUE;2730;OUVERT;OUI
+T08;Cembro;P05;P04;ROUGE;1860;OUVERT;OUI
+T09;Plagne;P05;P04;NOIRE;1370;OUVERT;OUI
+T10;L'Embrune (haut);P05;P08;BLEUE;1670;OUVERT;OUI
+T11;L'Embrune (bas);P08;P04;BLEUE;1070;OUVERT;OUI
+T12;La Croix;P06;P08;ROUGE;490;OUVERT;OUI
+T13;Goulet;P08;P13;BLEUE;2000;OUVERT;OUI
+T14;Bergeries;P06;P13;ROUGE;1850;OUVERT;OUI
+T15;Jonquille;P14;P13;ROUGE;1360;OUVERT;OUI
+T16;Rhodo;P14;P13;ROUGE;1360;OUVERT;OUI
+T17;Chamois;P14;P13;ROUGE;1360;OUVERT;OUI
+T18;Le Tremplin;P14;P13;NOIRE;1000;OUVERT;OUI
+T19;Les Goutianes;P14;P04;BLEUE;1070;OUVERT;OUI
+T20;Ecureuil;P06;P09;ROUGE;1630;OUVERT;OUI
+T21;La Combe;P06;P09;NOIRE;1190;OUVERT;OUI
+T22;Aigle;P10;P09;NOIRE;830;OUVERT;OUI
+T23;Tetras;P10;P09;ROUGE;1140;OUVERT;OUI
+T24;Bouquetin;P10;P04;BLEUE;1070;OUVERT;OUI
+T25;Eterlou;P11;P09;BLEUE;1000;OUVERT;OUI
+T26;Marmottes;P11;P09;BLEUE;1000;OUVERT;OUI
+T27;Le Loup;P11;P09;VERTE;1500;OUVERT;OUI
+T28;Blanche Neige;P12;P09;VERTE;300;OUVERT;OUI
+
+[REMONTEES]
+# id;nom;depart;arrivee;type;longueur (m);vitesse (m/s);attente (min);etat;debit (personnes/h, estimé)
+R01;Tufs;P01;P03;TELESIEGE;1030;2.3;3;OUVERT;2000
+R02;Malatrait;P01;P02;TELESKI;230;2.5;1;OUVERT;700
+R03;Tapetto;P01;P02;TAPIS;150;0.8;1;OUVERT;500
+R04;Claran;P04;P05;TELESIEGE;1700;5.0;2;OUVERT;2400
+R05;Grand Collet;P04;P06;TELESIEGE;705;2.0;3;OUVERT;1800
+R06;Lacs 1;P04;P07;TELESKI;270;3.0;2;OUVERT;900
+R07;Lacs 2;P04;P07;TELESKI;270;3.0;2;OUVERT;900
+R08;Pré-Rond;P09;P10;TELESKI;830;3.0;2;OUVERT;900
+R09;Marmotte;P09;P11;TELESKI;500;3.0;2;OUVERT;800
+R10;Marmottons;P09;P12;TELESKI;100;2.5;1;OUVERT;600
+R11;Grand Paul;P13;P14;TELESIEGE;1000;2.3;3;OUVERT;1800
+
+[SERVICES]
+# id;nom;type;point;etat
+S01;Salle hors-sac du Super Collet;SALLE_HORS_SAC;P04;OUVERT
+S02;Sanitaires du Super Collet;SANITAIRE;P04;OUVERT
+S03;Sanitaires de Malatrait;SANITAIRE;P01;OUVERT
+S04;Restaurant d'altitude;RESTAURANT;P06;OUVERT
+S05;Poste de secours du Super Collet;POSTE_SECOURS;P04;OUVERT
+S06;Poste de secours de Malatrait;POSTE_SECOURS;P01;OUVERT
+
+[BORNES]
+# id;point
+B01;P01
+B02;P04
+B03;P13

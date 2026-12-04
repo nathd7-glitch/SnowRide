@@ -1,0 +1,4 @@
+# Sauvegarde de l'état du domaine (H17). Seuls les équipements dont l'état diffère du fichier du domaine sont listés.
+# id;etat;date et heure de la modification;gestionnaire
+R05;FERME;2026-12-19 08:30;pisteur1
+T21;FERME;2026-12-19 08:32;pisteur1
