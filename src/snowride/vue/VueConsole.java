@@ -26,6 +26,7 @@ public class VueConsole implements Vue {
     }
 
     /**
+     * Crée une vue console.
      * @param in flux d'entrée (clavier ou texte préparé pour un test)
      * @param out flux de sortie
      */
@@ -162,7 +163,11 @@ public class VueConsole implements Vue {
     @Override
     public void afficherParcours(ParcoursGlisse p) {
         out.println("Parcours de glisse depuis " + p.getDepart().getNom() + (p.isRetourAuDepart() ? " avec retour au départ" : " sans retour")
-                + (p.isExact() ? "" : " (solution approchée, méthode gloutonne)"));
+                + switch (p.getMethode()) {
+                    case EXPLORATION_COMPLETE -> "";
+                    case PROGRAMMATION_DYNAMIQUE -> String.format(Locale.FRANCE, " (programmation dynamique, optimal au pas de %.2f min près)", p.getPas());
+                    case GLOUTON -> " (solution approchée, méthode gloutonne)";
+                });
         etapes(p.getTroncons());
         out.println("Durée totale : " + Format.min(p.getDureeTotale()) + ", temps de descente : " + Format.min(p.getTempsDescente())
                 + ", " + p.getNbDescentes() + " descente(s), " + Format.entier(p.getDeniveleDescendu()) + " m de dénivelé descendu");
