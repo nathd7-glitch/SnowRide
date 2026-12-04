@@ -12,10 +12,10 @@ Projet de théorie des graphes, ING2 ECE Paris, 2026-2027. Équipe : Dieulouard,
 | `src/snowride/recherche` | critères et objets résultats |
 | `src/snowride/controleur` | contrôleur MVC, session, `Main` |
 | `src/snowride/vue` | interface `Vue` et vue console |
-| `test/snowride` | 105 tests JUnit 5 (plan de tests du livrable 4) |
-| `donnees` | domaines (Collet d'Allevard, mini exemple, fermetures), fichiers faux, comptes, état |
+| `test/snowride` | 115 tests JUnit 5 : les 105 du plan de tests du livrable 4, plus 10 tests ajoutés (A25, A26, D01 à D08) |
+| `donnees` | domaines réels (Collet d'Allevard, Chamrousse) et fictifs (mini exemple, fermetures, cas limites), fichiers faux, comptes, état |
 | `lib` | JUnit 5 (`junit-platform-console-standalone`) |
-| `doc/javadoc` | javadoc générée |
+| `doc/javadoc` | javadoc générée (aucun avertissement avec `-Xdoclint:all`) |
 
 ## Lancer le programme
 
@@ -27,6 +27,8 @@ En ligne de commande, depuis le dossier `SnowRide` :
 javac -encoding UTF-8 -d bin $(find src -name "*.java")
 java -cp bin snowride.controleur.Main donnees/collet_allevard.txt
 ```
+
+Autre domaine réel : `java -cp bin snowride.controleur.Main donnees/chamrousse.txt`.
 
 Comptes gestionnaires : `pisteur1` / `neige2026`, `secours1` / `secours2026`.
 
