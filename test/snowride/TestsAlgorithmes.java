@@ -217,7 +217,45 @@ class TestsAlgorithmes {
         RechercheParcours rp = parcours(mini());
         rp.setAppelsMax(10);
         ParcoursGlisse p = rp.rechercher(mini().getPoint("FN"), CriteresRecherche.aucun(), 45, true);
-        assertFalse(p.isExact());
+        assertEquals(ParcoursGlisse.Methode.PROGRAMMATION_DYNAMIQUE, p.getMethode());
+        assertEquals(28, p.getTempsDescente(), E);
+    }
+
+    @Test
+    @DisplayName("A25 Programmation dynamique : même optimum que l'exploration complète")
+    void a25() {
+        Object[][] cas = {{mini(), "FN", 20.0}, {mini(), "FN", 45.0}, {mini(), "FN", 60.0}, {collet(), "P01", 30.0}, {collet(), "P01", 60.0}, {collet(), "P04", 30.0}};
+        for (Object[] c : cas) {
+            DomaineSkiable d = (DomaineSkiable) c[0];
+            RechercheParcours rp = parcours(d);
+            Point dep = d.getPoint((String) c[1]);
+            ParcoursGlisse exact = rp.rechercher(dep, CriteresRecherche.aucun(), (Double) c[2], true);
+            ParcoursGlisse dp = rp.programmationDynamique(dep, CriteresRecherche.aucun(), (Double) c[2], true);
+            assertEquals(ParcoursGlisse.Methode.EXPLORATION_COMPLETE, exact.getMethode());
+            assertEquals(exact.getTempsDescente(), dp.getTempsDescente(), 0.01, c[1] + " en " + c[2] + " min");
+            assertTrue(dp.getDureeTotale() <= (Double) c[2] + 1e-9);
+        }
+        // sur le Collet en 90 min, l'exploration dépasse 10^6 appels : la programmation dynamique prend le relais
+        DomaineSkiable d = collet();
+        ParcoursGlisse p = parcours(d).rechercher(d.getPoint("P01"), CriteresRecherche.aucun(), 90, true);
+        assertEquals(ParcoursGlisse.Methode.PROGRAMMATION_DYNAMIQUE, p.getMethode());
+        assertEquals(50.96, p.getTempsDescente(), E);
+        assertTrue(p.getTempsDescente() > parcours(d).glouton(d.getPoint("P01"), CriteresRecherche.aucun(), 90, true).getTempsDescente());
+    }
+
+    @Test
+    @DisplayName("A26 Distance la plus courte avec une durée maximale (algorithme à étiquettes)")
+    void a26() {
+        DomaineSkiable d = collet();
+        Itineraire libre = it(d, "P04", "P02", new CriteresRecherche().optimiser(Optimisation.DISTANCE));
+        assertEquals("Chemin des dames, Tapetto", noms(libre.getTroncons()));
+        assertEquals(9.205, libre.getDureeTotale(), E);
+        Itineraire limite = it(d, "P04", "P02", new CriteresRecherche().optimiser(Optimisation.DISTANCE).dureeMax(8));
+        assertTrue(limite.existe(), "avant la correction, aucun itinéraire n'était proposé");
+        assertEquals("Chemin des dames, Malatrait", noms(limite.getTroncons()));
+        assertEquals(1500, limite.getLongueurTotale(), E);
+        assertTrue(limite.getDureeTotale() <= 8);
+        assertFalse(it(d, "P04", "P02", new CriteresRecherche().optimiser(Optimisation.DISTANCE).dureeMax(5)).existe());
     }
 
     @Test

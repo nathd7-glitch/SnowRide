@@ -218,8 +218,12 @@ class TestsEvolutionLimites {
         assertTrue(r.estAtteignable(d.getPoint("G00_00")));
         assertTrue(a.getInaccessibles().isEmpty());
         RechercheParcours rp = new RechercheParcours(new Dijkstra(g));
+        long t1 = System.nanoTime();
         ParcoursGlisse p = rp.rechercher(fn, CriteresRecherche.aucun(), 240, true);
-        assertFalse(p.isExact(), "le parcours exact doit être arrêté après 10^6 appels");
+        double msParcours = (System.nanoTime() - t1) / 1e6;
+        assertEquals(ParcoursGlisse.Methode.PROGRAMMATION_DYNAMIQUE, p.getMethode(), "l'exploration est arrêtée après 10^6 appels");
         assertTrue(p.getDureeTotale() <= 240 + 1e-9);
+        assertTrue(p.getTempsDescente() >= rp.glouton(fn, CriteresRecherche.aucun(), 240, true).getTempsDescente() - 1e-9);
+        assertTrue(msParcours < 10_000, "parcours de glisse : " + msParcours + " ms");
     }
 }
