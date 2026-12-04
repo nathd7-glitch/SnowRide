@@ -12,6 +12,15 @@
         },
         {
             "type": "java",
+            "name": "SnowRide (Chamrousse)",
+            "request": "launch",
+            "mainClass": "snowride.controleur.Main",
+            "args": "donnees/chamrousse.txt",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        },
+        {
+            "type": "java",
             "name": "SnowRide (mini exemple)",
             "request": "launch",
             "mainClass": "snowride.controleur.Main",

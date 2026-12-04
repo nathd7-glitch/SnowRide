@@ -1,0 +1,132 @@
+# Domaine skiable réel : Chamrousse (Isère), deuxième domaine de test, plus grand que le Collet d'Allevard.
+# Noms des pistes et des remontées : plan des pistes officiel 2024-2025 (chamrousse.com).
+# Données réelles : Bérangère (1 758 m, 1 753 -> 2 130 m, 6 m/s, 3 000 pers/h provisoire), Casserousse (1 354 m, 1 413 -> 1 866 m, 5 m/s, 2 400 pers/h),
+#   Écrin (1 746 m, 5 m/s, 3 000 pers/h), Bachat-Bouloud (1 034 m, 163 m de dénivelé, 2,5 m/s, 2 400 pers/h), Lacs Robert (1 020 m, 2 004 -> 2 245 m, 2,3 m/s, 1 200 pers/h),
+#   Croisette et Lauze (125 m, 2,5 m/s, 900 pers/h) : source remontees-mecaniques.net, consulté le 04/12/2026.
+# Estimé (hypothèse H15) : liaisons, altitudes des croisements, longueurs et niveaux des pistes, données des autres remontées, affluence.
+
+[DOMAINE]
+nom;Chamrousse
+
+[PARAMETRES]
+# vitesse moyenne de descente par niveau (km/h) ; affluence de pointe estimée (trajets par heure depuis les fronts de neige)
+vitesse;VERTE;12
+vitesse;BLEUE;15
+vitesse;ROUGE;18
+vitesse;NOIRE;20
+affluence;trajets_par_heure;6000
+
+[SECTEURS]
+# id;nom
+CRX;Croix de Chamrousse
+REC;Recoin
+ROC;Roche Béranger
+ARS;Arselle et Bachat
+CAS;Casserousse
+
+[POINTS]
+# id;nom;altitude (m);type;secteur
+P01;Front de neige du Recoin (1650);1650;FRONT_DE_NEIGE;REC
+P02;Front de neige de Roche Béranger (1750);1753;FRONT_DE_NEIGE;ROC
+P03;Front de neige de Bachat-Bouloud (1700);1700;FRONT_DE_NEIGE;ARS
+P04;Plateau de l'Arselle;1620;GARE_DEPART;ARS
+P05;Croix de Chamrousse;2250;GARE_ARRIVEE;CRX
+P06;Arrivée des Lacs Robert;2245;GARE_ARRIVEE;CRX
+P07;Bas des Lacs Robert;2004;GARE_DEPART;CRX
+P08;Arrivée des Gaboureaux;2020;GARE_ARRIVEE;REC
+P09;Croisement de la Bascule;1950;CROISEMENT;REC
+P10;Bas des Amoureux;1850;GARE_DEPART;REC
+P11;Sommet de Bérangère;2130;GARE_ARRIVEE;ROC
+P12;Arrivée de l'Écrin;1997;GARE_ARRIVEE;ARS
+P13;Arrivée de Bachat-Bouloud;1783;GARE_ARRIVEE;ARS
+P14;Bas de Casserousse (1400);1413;FRONT_DE_NEIGE;CAS
+P15;Arrivée de Casserousse;1866;GARE_ARRIVEE;CAS
+P16;Arrivée de l'Aiguille;1850;GARE_ARRIVEE;REC
+P17;Arrivée de l'Infernet;2200;GARE_ARRIVEE;CRX
+P18;Bas de l'Infernet;1980;GARE_DEPART;CRX
+P19;Arrivée de la Perche;1900;GARE_ARRIVEE;ROC
+P20;Arrivée de la Croisette;1776;GARE_ARRIVEE;ROC
+P21;Arrivée du Schuss des Dames;1900;GARE_ARRIVEE;ARS
+P22;Arrivée de la Lauze;1750;GARE_ARRIVEE;ARS
+P23;Bas de la Lauze;1730;GARE_DEPART;ARS
+P24;Croisement des Crêtes;2000;CROISEMENT;ROC
+P25;Croisement de l'Olympique;1800;CROISEMENT;CAS
+
+[PISTES]
+# id;nom;départ;arrivée;niveau;longueur (m);état;damée
+T01;Couloir de Casserousse;P05;P25;NOIRE;1400;OUVERT;OUI
+T02;Olympique Dames;P05;P01;ROUGE;2600;OUVERT;OUI
+T03;Retour Lacs Robert;P05;P07;BLEUE;900;OUVERT;OUI
+T04;Chemin des Demoiselles;P05;P24;VERTE;2300;OUVERT;OUI
+T05;Lacs Robert;P06;P07;ROUGE;1000;OUVERT;OUI
+T06;Pente de l'Infernet;P06;P18;NOIRE;1100;OUVERT;OUI
+T07;Traversée du Rat;P07;P24;BLEUE;600;OUVERT;OUI
+T08;Grive;P17;P09;ROUGE;1100;OUVERT;OUI
+T09;Fusée;P18;P10;ROUGE;900;OUVERT;OUI
+T10;Gaboureaux;P08;P01;ROUGE;1800;OUVERT;OUI
+T11;Bascule;P08;P09;ROUGE;500;OUVERT;OUI
+T12;Liaison Lacs;P08;P07;BLEUE;700;OUVERT;OUI
+T13;Bascule (bas);P09;P01;ROUGE;1400;OUVERT;OUI
+T14;Liaison Recoin;P10;P01;BLEUE;1400;OUVERT;OUI
+T15;Crêtes (haut);P11;P24;BLEUE;1100;OUVERT;OUI
+T16;Ourson;P11;P02;ROUGE;1500;OUVERT;OUI
+T17;Ours;P11;P13;BLEUE;2300;OUVERT;OUI
+T18;Liaison Casserousse;P11;P25;BLEUE;2400;OUVERT;OUI
+T19;Crêtes (bas);P24;P02;BLEUE;1700;OUVERT;OUI
+T20;Liaison Amoureux;P24;P10;BLEUE;1100;OUVERT;OUI
+T21;Coqs;P24;P01;ROUGE;1700;OUVERT;OUI
+T22;Casserousse;P15;P14;ROUGE;2100;OUVERT;OUI
+T23;Marmottes;P15;P14;NOIRE;1700;OUVERT;OUI
+T24;Retour Recoin;P15;P01;BLEUE;1800;OUVERT;OUI
+T25;Olympique Hommes;P25;P14;NOIRE;1300;OUVERT;OUI
+T26;Variante Casserousse;P25;P14;ROUGE;1500;OUVERT;OUI
+T27;Aiguille;P16;P01;BLEUE;900;OUVERT;OUI
+T28;Eterlou;P16;P01;VERTE;1200;OUVERT;OUI
+T29;Col de Balme;P12;P03;BLEUE;1900;OUVERT;OUI
+T30;Bachat Bouloud;P12;P13;VERTE;1500;OUVERT;OUI
+T31;Liaison Roche;P12;P02;BLEUE;1400;OUVERT;OUI
+T32;Retour Domaine de l'Arselle;P13;P04;VERTE;1400;OUVERT;OUI
+T33;Bachat Bouloud (bas);P13;P03;VERTE;600;OUVERT;OUI
+T34;Perche;P19;P02;VERTE;900;OUVERT;OUI
+T35;Variante Perche;P19;P02;BLEUE;800;OUVERT;OUI
+T36;Retour P2;P19;P23;VERTE;900;OUVERT;OUI
+T37;Croisette;P20;P02;VERTE;150;OUVERT;OUI
+T38;Schuss des Dames;P21;P03;ROUGE;800;OUVERT;OUI
+T39;Stade Bérangère;P21;P23;BLEUE;900;OUVERT;OUI
+T40;Lauze;P22;P23;VERTE;150;OUVERT;OUI
+T41;Lauze (liaison);P22;P03;VERTE;500;OUVERT;OUI
+T42;Liaison Bachat;P23;P03;VERTE;400;OUVERT;OUI
+
+[REMONTEES]
+# id;nom;départ;arrivée;type;longueur (m);vitesse (m/s);attente (min);état;débit (pers/h)
+R01;Télécabine de la Croix;P01;P05;TELECABINE;2300;5;2;OUVERT;2000
+R02;Gaboureaux;P01;P08;TELESIEGE;1400;5;1;OUVERT;2000
+R03;Amoureux;P10;P11;TELESIEGE;1250;5;1;OUVERT;2000
+R04;Lacs Robert;P07;P06;TELESIEGE;1020;2.3;2;OUVERT;1200
+R05;Casserousse;P14;P15;TELESIEGE;1354;5;1;OUVERT;2400
+R06;Bérangère;P02;P11;TELESIEGE;1758;6;1;OUVERT;3000
+R07;Écrin;P03;P12;TELESIEGE;1746;5;1;OUVERT;3000
+R08;Bachat-Bouloud;P04;P13;TELESIEGE;1034;2.5;1;OUVERT;2400
+R09;Aiguille;P01;P16;TELESKI;900;3;1;OUVERT;900
+R10;Infernet;P18;P17;TELESKI;800;3;1;OUVERT;900
+R11;Perche;P02;P19;TELESKI;700;3;1;OUVERT;900
+R12;Croisette;P02;P20;TELESKI;125;2.5;0.5;OUVERT;900
+R13;Schuss des Dames;P03;P21;TELESKI;800;3;1;OUVERT;900
+R14;Lauze;P23;P22;TELESKI;125;2.5;0.5;OUVERT;900
+
+[SERVICES]
+# id;nom;type;point;etat
+S01;Poste de secours du Recoin;POSTE_SECOURS;P01;OUVERT
+S02;Poste de secours de Roche Béranger;POSTE_SECOURS;P02;OUVERT
+S03;Poste de secours de la Croix;POSTE_SECOURS;P05;OUVERT
+S04;Restaurant de la Croix;RESTAURANT;P05;OUVERT
+S05;Salle hors-sac de Roche Béranger;SALLE_HORS_SAC;P02;OUVERT
+S06;Sanitaires du Recoin;SANITAIRE;P01;OUVERT
+S07;Sanitaires de Bachat-Bouloud;SANITAIRE;P03;OUVERT
+
+[BORNES]
+# id;point
+B01;P01
+B02;P02
+B03;P03
+B04;P14
