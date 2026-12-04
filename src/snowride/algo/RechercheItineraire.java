@@ -14,7 +14,10 @@ import java.util.function.Predicate;
 public class RechercheItineraire {
     private final Dijkstra dijkstra;
 
-    /** @param dijkstra algorithme de plus court chemin sur le graphe du domaine */
+    /**
+     * Crée le service de recherche d'itinéraires.
+     * @param dijkstra algorithme de plus court chemin sur le graphe du domaine
+     */
     public RechercheItineraire(Dijkstra dijkstra) {
         this.dijkstra = dijkstra;
     }
@@ -28,6 +31,7 @@ public class RechercheItineraire {
      * @return l'itinéraire, ou un résultat « aucun itinéraire »
      */
     public Itineraire plusRapide(Point dep, Point arr, CriteresRecherche c) {
+        if (c.getDureeMax() >= 0 && c.getOptimise() == Optimisation.DISTANCE) return sousContraintes(dep, arr, c);
         if (c.getNbRemonteesMax() >= 0) return avecRemonteesMax(dep, arr, c);
         ResultatDijkstra r = dijkstra.calculer(dep, arr, filtre(c), c::cout, Sens.DIRECT);
         if (!r.estAtteignable(arr)) return Itineraire.aucun(dep, arr);
@@ -85,6 +89,59 @@ public class RechercheItineraire {
         return Itineraire.aucun(dep, arr);
     }
 
+    /** Étiquette de la recherche sous contraintes : un chemin partiel jusqu'à un point. */
+    private record Etiquette(Point point, double cout, double duree, int remontees, Troncon arc, Etiquette parent) {
+        boolean domine(Etiquette o) {
+            return cout <= o.cout + 1e-9 && duree <= o.duree + 1e-9 && remontees <= o.remontees;
+        }
+    }
+
+    /**
+     * Plus court chemin sous contraintes de ressources (durée maximale, nombre maximal de remontées) quand on
+     * optimise une autre grandeur que la durée, par exemple la distance. Algorithme à étiquettes : chaque point garde
+     * les chemins partiels non dominés (coût, durée, remontées) ; la file traite d'abord le plus petit coût, et la
+     * première étiquette qui atteint l'arrivée est optimale. Un chemin qui dépasse une limite est abandonné.
+     * Le problème est NP-difficile en général, mais les étiquettes dominées sont supprimées, ce qui reste rapide
+     * sur un domaine skiable.
+     * @param dep départ
+     * @param arr arrivée
+     * @param c critères (durée maximale, nombre maximal de remontées, grandeur optimisée)
+     * @return l'itinéraire de coût minimal qui respecte les limites, ou « aucun itinéraire »
+     */
+    public Itineraire sousContraintes(Point dep, Point arr, CriteresRecherche c) {
+        Predicate<Troncon> f = filtre(c);
+        double dMax = c.getDureeMax() >= 0 ? c.getDureeMax() + 1e-9 : Double.POSITIVE_INFINITY;
+        int kMax = c.getNbRemonteesMax() >= 0 ? c.getNbRemonteesMax() : Integer.MAX_VALUE;
+        List<List<Etiquette>> gardees = new ArrayList<>();
+        for (int i = 0; i < dijkstra.getGraphe().getN(); i++) gardees.add(new ArrayList<>());
+        PriorityQueue<Etiquette> file = new PriorityQueue<>((a, b) -> a.cout() != b.cout() ? Double.compare(a.cout(), b.cout()) : Double.compare(a.duree(), b.duree()));
+        Etiquette e0 = new Etiquette(dep, 0, 0, 0, null, null);
+        file.add(e0);
+        gardees.get(dep.getIndice()).add(e0);
+        while (!file.isEmpty()) {
+            Etiquette e = file.poll();
+            if (!gardees.get(e.point().getIndice()).contains(e)) continue;
+            if (e.point() == arr) {
+                List<Troncon> chemin = new ArrayList<>();
+                for (Etiquette x = e; x.arc() != null; x = x.parent()) chemin.add(x.arc());
+                Collections.reverse(chemin);
+                return new Itineraire(dep, arr, chemin);
+            }
+            for (Troncon t : e.point().getSortants()) {
+                if (!f.test(t)) continue;
+                Etiquette n = new Etiquette(t.getDestination(), e.cout() + c.cout(t), e.duree() + t.getDuree(),
+                        e.remontees() + (t.estDescente() ? 0 : 1), t, e);
+                if (n.duree() > dMax || n.remontees() > kMax) continue;
+                List<Etiquette> l = gardees.get(n.point().getIndice());
+                if (l.stream().anyMatch(o -> o.domine(n))) continue;
+                l.removeIf(n::domine);
+                l.add(n);
+                file.add(n);
+            }
+        }
+        return Itineraire.aucun(dep, arr);
+    }
+
     /**
      * Itinéraire qui minimise le coût du profil multicritère.
      * @param dep départ
@@ -130,6 +187,7 @@ public class RechercheItineraire {
     }
 
     /**
+     * Renvoie vrai si a est au moins aussi bon que b sur les trois critères et meilleur sur l'un d'eux.
      * @param a premier itinéraire
      * @param b second itinéraire
      * @return vrai si a est au moins aussi bon que b sur les trois critères et meilleur sur l'un d'eux
