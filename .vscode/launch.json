@@ -1,0 +1,23 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "SnowRide (Collet d'Allevard)",
+            "request": "launch",
+            "mainClass": "snowride.controleur.Main",
+            "args": "donnees/collet_allevard.txt",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        },
+        {
+            "type": "java",
+            "name": "SnowRide (mini exemple)",
+            "request": "launch",
+            "mainClass": "snowride.controleur.Main",
+            "args": "donnees/mini_exemple.txt",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        }
+    ]
+}

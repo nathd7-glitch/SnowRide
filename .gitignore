@@ -1,0 +1,4 @@
+bin/
+sauvegardes/
+.DS_Store
+*.class
